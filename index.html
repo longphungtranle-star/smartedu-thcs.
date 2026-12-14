@@ -51,7 +51,7 @@
   <!-- Google Firebase Firestore Cloud Database SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script src="firebase_config.js?v=20261124_110"></script>
+  <script src="firebase_config.js?v=20261214_1"></script>
   
   <!-- Early Safety Handlers: đảm bảo 100% các nút auth/admin hoạt động tức thì từ mili-giây đầu tiên -->
   <script>
@@ -60,16 +60,21 @@
       var rBtn = document.getElementById('auth-tab-btn-register');
       var lForm = document.getElementById('form-auth-login');
       var rForm = document.getElementById('form-auth-register');
+      var fbBtn = document.getElementById('btn-auth-firebase-settings');
+      var fbModal = document.getElementById('modal-firebase-settings');
       if (tab === 'login') {
         if (lBtn) lBtn.className = 'py-2 rounded-lg bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer font-bold transition-all';
         if (rBtn) rBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer transition-all';
         if (lForm) lForm.classList.remove('hidden');
         if (rForm) rForm.classList.add('hidden');
+        if (fbBtn) fbBtn.classList.remove('hidden');
       } else {
         if (rBtn) rBtn.className = 'py-2 rounded-lg bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer font-bold transition-all';
         if (lBtn) lBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer transition-all';
         if (rForm) rForm.classList.remove('hidden');
         if (lForm) lForm.classList.add('hidden');
+        if (fbBtn) fbBtn.classList.add('hidden');
+        if (fbModal) fbModal.classList.add('hidden');
       }
     };
     window.fillSuperAdminAccount = window.fillSuperAdminAccount || function() {
@@ -1714,9 +1719,9 @@
         </div>
         <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">SmartEdu <span class="text-indigo-600">THCS</span></h2>
         <p class="text-xs text-slate-500">Nền tảng Học tập & Khảo thí Thông minh Cấp 2 (GDPT 2018)</p>
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mt-1">
+        <div id="auth-cloud-status-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mt-1">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="auth-cloud-status-text">Đám Mây Google Firebase Online</span>
+          <span id="auth-cloud-status-text">Lưu Trữ Web Cloud (Sẵn Sàng)</span>
         </div>
       </div>
 
@@ -1857,7 +1862,7 @@
           <i class="fa-solid fa-shield-halved text-emerald-600"></i>
           Bảo mật học sinh THCS
         </span>
-        <button type="button" onclick="window.openFirebaseSettingsModal && window.openFirebaseSettingsModal()" class="text-slate-500 hover:text-indigo-600 underline cursor-pointer">
+        <button id="btn-auth-firebase-settings" type="button" onclick="window.openFirebaseSettingsModal && window.openFirebaseSettingsModal()" class="text-slate-500 hover:text-indigo-600 underline cursor-pointer">
           Cài đặt Firebase
         </button>
       </div>
@@ -2364,6 +2369,6 @@
   </footer>
 
   <!-- Main App Script -->
-  <script src="app.js?v=20261124_110"></script>
+  <script src="app.js?v=20261214_1"></script>
 </body>
 </html>

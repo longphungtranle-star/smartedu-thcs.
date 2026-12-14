@@ -90,7 +90,7 @@ window.FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
           }
           this.db = firebase.firestore();
           this.isFirebaseReady = true;
-          console.log('✅ Google Firebase Firestore đã kết nối thành công:', window.FIREBASE_CONFIG.projectId);
+          console.log('✅ Hệ thống đồng bộ đám mây đã kết nối thành công.');
           
           // Đồng bộ tài khoản Super Admin lên Firestore nếu chưa có
           this._syncSuperAdminToCloud();

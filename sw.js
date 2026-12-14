@@ -1,5 +1,5 @@
 // sw.js - Service Worker cho SmartEdu THCS (Hỗ trợ PWA & Bộ nhớ đệm Ngoại tuyến)
-const CACHE_NAME = 'smartedu-thcs-v33-mobile-quiz-history-fix';
+const CACHE_NAME = 'smartedu-thcs-v34-hide-firebase-ui';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

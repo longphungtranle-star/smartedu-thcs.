@@ -5404,14 +5404,13 @@ ${optimizeTextForAi(state.currentDoc.text, 65000)}`;
     renderAvatarPicker('👨‍🎓');
     renderRegisterAvatarPicker('👨‍🎓');
 
-    // Cập nhật trạng thái Firebase Cloud
+    // Cập nhật trạng thái Cloud (ẩn chi tiết projectId để bảo mật)
+    const authCloudStatusBadge = document.getElementById('auth-cloud-status-badge');
+    if (authCloudStatusBadge) {
+      authCloudStatusBadge.classList.add('hidden');
+    }
     if (authCloudStatusText && window.SmartEduCloud) {
-      const st = window.SmartEduCloud.getStatus();
-      if (st.isFirebase) {
-        authCloudStatusText.textContent = `Google Firebase: ${st.projectId}`;
-      } else {
-        authCloudStatusText.textContent = `Lưu Trữ Web Cloud (Sẵn Sàng)`;
-      }
+      authCloudStatusText.textContent = `Lưu Trữ Web Cloud (Sẵn Sàng)`;
     }
 
     // Kiểm tra xem máy này có phiên đăng nhập đã ghi nhớ không
@@ -5472,18 +5471,22 @@ ${optimizeTextForAi(state.currentDoc.text, 65000)}`;
     const rForm = document.getElementById('form-auth-register');
     const uInp = document.getElementById('login-username');
     const fInp = document.getElementById('reg-fullname');
+    const fbBtn = document.getElementById('btn-auth-firebase-settings');
 
     if (tab === 'login') {
       if (lBtn) lBtn.className = 'py-2 rounded-lg bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer font-bold transition-all';
       if (rBtn) rBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer transition-all';
       if (lForm) lForm.classList.remove('hidden');
       if (rForm) rForm.classList.add('hidden');
+      if (fbBtn) fbBtn.classList.remove('hidden');
       if (uInp) uInp.focus();
     } else {
       if (rBtn) rBtn.className = 'py-2 rounded-lg bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer font-bold transition-all';
       if (lBtn) lBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer transition-all';
       if (rForm) rForm.classList.remove('hidden');
       if (lForm) lForm.classList.add('hidden');
+      if (fbBtn) fbBtn.classList.add('hidden');
+      if (modalFirebaseSettings) modalFirebaseSettings.classList.add('hidden');
       if (fInp) fInp.focus();
     }
   };
@@ -6348,7 +6351,7 @@ ${optimizeTextForAi(state.currentDoc.text, 65000)}`;
         if (saved) {
           inputFirebaseConfigJson.value = JSON.stringify(JSON.parse(saved), null, 2);
         } else {
-          inputFirebaseConfigJson.value = JSON.stringify(window.FIREBASE_CONFIG, null, 2);
+          inputFirebaseConfigJson.value = '';
         }
       } catch (e) {}
     }
